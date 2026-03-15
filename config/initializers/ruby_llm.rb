@@ -4,7 +4,7 @@ RubyLLM.configure do |config|
   config.default_model = "claude-sonnet-4-20250514"
 
   # Set API key from environment variable
-  config.anthropic_api_key = ENV["ANTHROPIC_API_KEY"]
+  config.anthropic_api_key = Rails.application.credentials.anthropic_api_key
 
   # Optional: Configure request timeouts
   config.request_timeout = 120
