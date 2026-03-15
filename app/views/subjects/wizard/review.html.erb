@@ -1,0 +1,71 @@
+<div class="max-w-2xl mx-auto">
+  <%= render "subjects/wizard/progress", current_step: :review %>
+
+  <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+      Review Your Setup
+    </h2>
+    <p class="text-gray-600 dark:text-gray-400 mb-6">
+      Let's confirm everything looks right before we create your personalized curriculum.
+    </p>
+
+    <div class="space-y-6">
+      <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Subject</h3>
+        <p class="text-lg font-semibold text-gray-900 dark:text-white"><%= @subject.title %></p>
+        <% if @subject.description.present? %>
+          <p class="text-gray-600 dark:text-gray-400 mt-1"><%= @subject.description %></p>
+        <% end %>
+      </div>
+
+      <% if @subject.learning_goals.any? %>
+        <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+          <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Learning Goals</h3>
+          <ul class="space-y-1">
+            <% @subject.learning_goals.each do |goal| %>
+              <li class="flex items-center text-gray-900 dark:text-white">
+                <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <%= goal.description %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Prior Knowledge</h3>
+        <p class="text-gray-900 dark:text-white">
+          Level <%= @learning_profile.prior_knowledge_level || 1 %>/5
+          <% if @learning_profile.prior_knowledge_description.present? %>
+            - <%= @learning_profile.prior_knowledge_description %>
+          <% end %>
+        </p>
+      </div>
+
+      <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Learning Schedule</h3>
+        <p class="text-gray-900 dark:text-white">
+          <span class="capitalize"><%= @learning_profile.pace || 'moderate' %></span> pace,
+          <%= @learning_profile.session_duration_minutes || 30 %> minutes per session
+          <% if @learning_profile.preferred_time.present? %>
+            (<%= @learning_profile.preferred_time %> preferred)
+          <% end %>
+        </p>
+      </div>
+
+      <div class="pb-4">
+        <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Learning Style</h3>
+        <p class="text-gray-900 dark:text-white capitalize"><%= @learning_profile.learning_style&.humanize || 'Reading/Writing' %></p>
+      </div>
+    </div>
+
+    <%= form_with model: @learning_profile, url: subject_wizard_path(@subject, step: :review), method: :patch, class: "mt-6" do |f| %>
+      <div class="flex justify-between">
+        <%= link_to "Back", subject_wizard_path(@subject, step: :learning_style), class: "px-6 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200" %>
+        <%= f.submit "Start Learning!", class: "px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" %>
+      </div>
+    <% end %>
+  </div>
+</div>

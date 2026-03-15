@@ -1,0 +1,73 @@
+<%# locals: (homework:, completed: false) %>
+<div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 <%= 'opacity-75' if completed %>">
+  <div class="flex justify-between items-start">
+    <div class="flex-1">
+      <div class="flex items-center space-x-2 mb-1">
+        <span class="px-2 py-1 text-xs font-medium rounded-full <%= difficulty_badge_class(homework.difficulty) %>">
+          <%= homework.difficulty.humanize %>
+        </span>
+        <% if homework.topic %>
+          <span class="text-xs text-gray-500 dark:text-gray-400">
+            <%= homework.topic.name %>
+          </span>
+        <% end %>
+      </div>
+
+      <h3 class="text-lg font-medium text-gray-900 dark:text-white">
+        <%= homework.title %>
+      </h3>
+
+      <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        <%= homework.subject.title %>
+      </p>
+
+      <div class="mt-2 flex items-center text-sm text-gray-500 dark:text-gray-400">
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <% if completed %>
+          Completed <%= time_ago_in_words(homework.completed_at) %> ago
+        <% else %>
+          <%= homework.estimated_duration_minutes || 15 %> min
+        <% end %>
+      </div>
+    </div>
+
+    <div class="ml-4">
+      <% if completed %>
+        <% if homework.quiz %>
+          <div class="text-center">
+            <div class="text-2xl font-bold <%= homework.homework_attempts.last&.quiz_attempt&.passed? ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400' %>">
+              <%= homework.homework_attempts.last&.quiz_attempt&.score&.round %>%
+            </div>
+            <div class="text-xs text-gray-500 dark:text-gray-400">Quiz Score</div>
+          </div>
+        <% else %>
+          <span class="text-green-600 dark:text-green-400">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </span>
+        <% end %>
+      <% else %>
+        <% if homework.ready? %>
+          <%= link_to start_homework_path(homework), method: :post, class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700" do %>
+            Start
+          <% end %>
+        <% elsif homework.generating? %>
+          <span class="inline-flex items-center px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
+            <svg class="animate-spin -ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Generating...
+          </span>
+        <% elsif homework.in_progress? %>
+          <%= link_to homework_path(homework), class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 dark:text-indigo-300 dark:bg-indigo-900" do %>
+            Continue
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

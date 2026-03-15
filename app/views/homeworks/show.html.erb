@@ -1,0 +1,94 @@
+<div class="max-w-4xl mx-auto">
+  <div class="mb-6">
+    <%= link_to root_path, class: "inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200" do %>
+      <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+      </svg>
+      Back to Home
+    <% end %>
+  </div>
+
+  <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-8">
+    <div class="mb-6">
+      <span class="px-2 py-1 text-xs font-medium rounded-full <%= difficulty_badge_class(@homework.difficulty) %>">
+        <%= @homework.difficulty.humanize %>
+      </span>
+    </div>
+
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+      <%= @homework.title %>
+    </h1>
+
+    <p class="text-gray-600 dark:text-gray-400 mb-6">
+      <%= @homework.subject.title %>
+      <% if @homework.topic %>
+        &middot; <%= @homework.topic.name %>
+      <% end %>
+    </p>
+
+    <div class="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400 mb-8">
+      <div class="flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <%= @homework.estimated_duration_minutes || 15 %> minutes
+      </div>
+      <% if @reading_content %>
+        <div class="flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+          <%= @reading_content.estimated_read_time_minutes || 10 %> min read
+        </div>
+      <% end %>
+      <% if @quiz %>
+        <div class="flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+          </svg>
+          <%= @quiz.questions.count %> questions
+        </div>
+      <% end %>
+    </div>
+
+    <% if @homework.generating? %>
+      <div class="text-center py-8">
+        <svg class="animate-spin mx-auto h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <p class="mt-4 text-gray-600 dark:text-gray-400">Content is being generated...</p>
+      </div>
+    <% else %>
+      <div class="space-y-4">
+        <% if @reading_content %>
+          <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Reading Material</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+              Learn the concepts through our curated reading material.
+            </p>
+          </div>
+        <% end %>
+
+        <% if @quiz %>
+          <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Quiz</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+              Test your understanding with <%= @quiz.questions.count %> questions.
+              Passing score: <%= @quiz.passing_score %>%
+            </p>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="mt-8 flex justify-center">
+        <%= button_to start_homework_path(@homework), method: :post, class: "inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" do %>
+          Start Homework
+          <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

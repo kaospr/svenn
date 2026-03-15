@@ -1,0 +1,47 @@
+<div class="max-w-2xl mx-auto">
+  <%= render "subjects/wizard/progress", current_step: :prior_knowledge %>
+
+  <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+      What do you already know?
+    </h2>
+    <p class="text-gray-600 dark:text-gray-400 mb-6">
+      Tell us about your existing knowledge of <strong class="text-indigo-600 dark:text-indigo-400"><%= @subject.title %></strong>.
+    </p>
+
+    <%= form_with model: @learning_profile, url: subject_wizard_path(@subject, step: :prior_knowledge), method: :patch, class: "space-y-6" do |f| %>
+      <div>
+        <%= f.label :prior_knowledge_level, "Knowledge Level", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3" %>
+        <div class="grid grid-cols-5 gap-2">
+          <% [
+            [1, "Complete Beginner", "No prior experience"],
+            [2, "Some Exposure", "Heard of it, maybe tried once"],
+            [3, "Basic Understanding", "Know fundamentals"],
+            [4, "Intermediate", "Have practical experience"],
+            [5, "Advanced", "Comfortable, want to deepen"]
+          ].each do |level, label, desc| %>
+            <label class="relative cursor-pointer">
+              <%= f.radio_button :prior_knowledge_level, level, class: "peer sr-only" %>
+              <div class="p-3 border-2 rounded-lg text-center transition-all peer-checked:border-indigo-600 peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-900/30 border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500">
+                <div class="text-lg font-bold text-gray-900 dark:text-white"><%= level %></div>
+                <div class="text-xs text-gray-500 dark:text-gray-400"><%= label %></div>
+              </div>
+            </label>
+          <% end %>
+        </div>
+      </div>
+
+      <div>
+        <%= f.label :prior_knowledge_description, "Describe your experience (optional)", class: "block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" %>
+        <%= f.text_area :prior_knowledge_description, rows: 4,
+            placeholder: "e.g., I've read a few articles about it, watched some YouTube videos...",
+            class: "w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-indigo-500 focus:border-indigo-500" %>
+      </div>
+
+      <div class="flex justify-between">
+        <%= link_to "Back", subject_wizard_path(@subject, step: :learning_goals), class: "px-6 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200" %>
+        <%= f.submit "Continue", class: "px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" %>
+      </div>
+    <% end %>
+  </div>
+</div>

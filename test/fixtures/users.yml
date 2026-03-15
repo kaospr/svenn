@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+alice:
+  name: Alice Smith
+  email: alice@example.com
+  password_digest: <%= BCrypt::Password.create('password123') %>
+  preferences: {}
+
+bob:
+  name: Bob Jones
+  email: bob@example.com
+  password_digest: <%= BCrypt::Password.create('password123') %>
+  preferences: { "preferred_theme": "dark" }

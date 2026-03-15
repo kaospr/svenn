@@ -1,0 +1,89 @@
+<div class="max-w-3xl mx-auto">
+  <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
+    <div class="p-8 text-center <%= @quiz_attempt.passed? ? 'bg-green-50 dark:bg-green-900/20' : 'bg-yellow-50 dark:bg-yellow-900/20' %>">
+      <% if @quiz_attempt.passed? %>
+        <div class="w-16 h-16 mx-auto bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-bold text-green-800 dark:text-green-200 mb-2">Great Job!</h1>
+        <p class="text-green-600 dark:text-green-400">You passed the quiz!</p>
+      <% else %>
+        <div class="w-16 h-16 mx-auto bg-yellow-100 dark:bg-yellow-900 rounded-full flex items-center justify-center mb-4">
+          <svg class="w-8 h-8 text-yellow-600 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-bold text-yellow-800 dark:text-yellow-200 mb-2">Keep Learning!</h1>
+        <p class="text-yellow-600 dark:text-yellow-400">Review the material and try again.</p>
+      <% end %>
+
+      <div class="mt-6">
+        <div class="text-5xl font-bold <%= @quiz_attempt.passed? ? 'text-green-600 dark:text-green-400' : 'text-yellow-600 dark:text-yellow-400' %>">
+          <%= @quiz_attempt.score.round %>%
+        </div>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          Passing score: <%= @quiz_attempt.quiz.passing_score %>%
+        </p>
+      </div>
+    </div>
+
+    <div class="p-8">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">Review Your Answers</h2>
+
+      <div class="space-y-6">
+        <% @responses.each_with_index do |response, index| %>
+          <div class="p-4 rounded-lg <%= response.is_correct ? 'bg-green-50 dark:bg-green-900/20' : 'bg-red-50 dark:bg-red-900/20' %>">
+            <div class="flex items-start mb-3">
+              <span class="flex-shrink-0 w-6 h-6 <%= response.is_correct ? 'bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400' : 'bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-400' %> rounded-full flex items-center justify-center text-sm mr-3">
+                <% if response.is_correct %>
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                  </svg>
+                <% else %>
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                  </svg>
+                <% end %>
+              </span>
+              <p class="text-gray-900 dark:text-white font-medium">
+                <%= response.question.content %>
+              </p>
+            </div>
+
+            <div class="ml-9 space-y-2 text-sm">
+              <p>
+                <span class="text-gray-500 dark:text-gray-400">Your answer:</span>
+                <span class="<%= response.is_correct ? 'text-green-700 dark:text-green-300' : 'text-red-700 dark:text-red-300' %>">
+                  <%= response.selected_answer&.content || "No answer selected" %>
+                </span>
+              </p>
+
+              <% unless response.is_correct %>
+                <p>
+                  <span class="text-gray-500 dark:text-gray-400">Correct answer:</span>
+                  <span class="text-green-700 dark:text-green-300">
+                    <%= response.question.correct_answer&.content %>
+                  </span>
+                </p>
+              <% end %>
+
+              <% if response.question.explanation.present? %>
+                <p class="text-gray-600 dark:text-gray-400 italic">
+                  <%= response.question.explanation %>
+                </p>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="mt-8 flex justify-center">
+        <%= link_to root_path, class: "inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700" do %>
+          Back to Home
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

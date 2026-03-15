@@ -1,0 +1,31 @@
+<%# locals: (current_step:) %>
+<% steps = %i[learning_goals prior_knowledge pace_schedule learning_style review] %>
+<% current_index = steps.index(current_step) %>
+
+<div class="mb-8">
+  <div class="flex items-center justify-between">
+    <% steps.each_with_index do |step, index| %>
+      <div class="flex items-center">
+        <div class="flex items-center justify-center w-10 h-10 rounded-full <%= index <= current_index ? 'bg-indigo-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400' %>">
+          <% if index < current_index %>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          <% else %>
+            <%= index + 1 %>
+          <% end %>
+        </div>
+        <% if index < steps.length - 1 %>
+          <div class="w-16 md:w-24 h-1 mx-2 <%= index < current_index ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700' %>"></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+  <div class="flex justify-between mt-2 text-xs text-gray-500 dark:text-gray-400">
+    <span>Goals</span>
+    <span>Knowledge</span>
+    <span>Schedule</span>
+    <span>Style</span>
+    <span>Review</span>
+  </div>
+</div>
