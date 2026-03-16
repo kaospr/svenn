@@ -1,1 +1,29 @@
-# Empty - created dynamically in tests
+q1:
+  content: "What is a variable in Ruby?"
+  question_type: 0  # multiple_choice
+  difficulty: 0  # easy
+  points: 1
+  order_position: 0
+  explanation: "A variable is a named reference to a value."
+  questionable_type: Quiz
+  questionable_id: <%= ActiveRecord::FixtureSet.identify(:variables_quiz) %>
+
+q2:
+  content: "Which data type represents text?"
+  question_type: 0
+  difficulty: 0
+  points: 1
+  order_position: 1
+  explanation: "Strings represent text in Ruby."
+  questionable_type: Quiz
+  questionable_id: <%= ActiveRecord::FixtureSet.identify(:variables_quiz) %>
+
+completed_q1:
+  content: "What method concatenates strings?"
+  question_type: 0
+  difficulty: 1  # medium
+  points: 1
+  order_position: 0
+  explanation: "The + operator or concat method."
+  questionable_type: Quiz
+  questionable_id: <%= ActiveRecord::FixtureSet.identify(:completed_quiz) %>

@@ -1,1 +1,15 @@
-# Empty - created dynamically in tests
+upcoming_test:
+  title: "Ruby Basics Assessment"
+  status: 1  # scheduled
+  test_type: 0  # periodic
+  passing_score: 70
+  scheduled_for: <%= 1.week.from_now %>
+  subject: ruby_basics
+
+available_test:
+  title: "Variables Quiz"
+  status: 2  # available
+  test_type: 2  # diagnostic
+  passing_score: 60
+  scheduled_for: <%= 1.day.ago %>
+  subject: ruby_basics

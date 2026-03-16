@@ -1,1 +1,12 @@
-# Empty - created dynamically in tests
+completed_session:
+  user: alice
+  subject: ruby_basics
+  started_at: <%= 1.day.ago %>
+  ended_at: <%= 1.day.ago + 30.minutes %>
+  activity_type: homework
+
+active_session:
+  user: alice
+  subject: ruby_basics
+  started_at: <%= 1.hour.ago %>
+  activity_type: homework

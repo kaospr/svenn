@@ -1,1 +1,11 @@
-# Empty - created dynamically in tests
+variables_quiz:
+  passing_score: 70
+  shuffle_questions: true
+  show_correct_answers: true
+  homework: pending_homework
+
+completed_quiz:
+  passing_score: 70
+  shuffle_questions: false
+  show_correct_answers: true
+  homework: completed_homework

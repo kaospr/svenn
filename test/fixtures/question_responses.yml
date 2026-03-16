@@ -1,1 +1,5 @@
-# Empty - created dynamically in tests
+correct_response:
+  quiz_attempt: completed_quiz_attempt
+  question: completed_q1
+  selected_answer: cq1_correct
+  is_correct: true

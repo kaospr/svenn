@@ -1,1 +1,18 @@
-# Empty - subjects created dynamically in tests
+ruby_basics:
+  title: Ruby Basics
+  description: Learn the fundamentals of Ruby programming
+  status: 1  # active
+  user: alice
+  started_at: <%= 1.week.ago %>
+
+paused_subject:
+  title: Advanced Rails
+  description: Deep dive into Rails internals
+  status: 2  # paused
+  user: alice
+
+onboarding_subject:
+  title: Python Intro
+  description: Getting started with Python
+  status: 0  # onboarding
+  user: bob

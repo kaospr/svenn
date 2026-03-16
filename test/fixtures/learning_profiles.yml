@@ -1,1 +1,22 @@
-# Empty - created dynamically in tests
+ruby_profile:
+  subject: ruby_basics
+  learning_style: 1  # reading_writing
+  pace: 1  # moderate
+  prior_knowledge_level: 2
+  prior_knowledge_description: "Some Ruby experience"
+  session_duration_minutes: 30
+  schedule: { "preferred_time": "evening", "days": ["mon", "wed", "fri"] }
+
+paused_profile:
+  subject: paused_subject
+  learning_style: 0  # visual
+  pace: 2  # intensive
+  prior_knowledge_level: 4
+  session_duration_minutes: 45
+
+onboarding_profile:
+  subject: onboarding_subject
+  learning_style: 1  # reading_writing
+  pace: 0  # relaxed
+  prior_knowledge_level: 1
+  session_duration_minutes: 15

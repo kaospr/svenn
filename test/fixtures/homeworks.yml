@@ -1,1 +1,37 @@
-# Empty - created dynamically in tests
+pending_homework:
+  title: "Introduction: Variables and Data Types"
+  status: 1  # pending
+  difficulty: 0  # beginner
+  scheduled_for: <%= Time.current %>
+  estimated_duration_minutes: 30
+  subject: ruby_basics
+  topic: variables_topic
+
+completed_homework:
+  title: "Practice: Working with Strings"
+  status: 3  # completed
+  difficulty: 1  # intermediate
+  scheduled_for: <%= 3.days.ago %>
+  completed_at: <%= 2.days.ago %>
+  estimated_duration_minutes: 30
+  subject: ruby_basics
+  topic: variables_topic
+
+generating_homework:
+  title: "Methods Basics"
+  status: 0  # generating
+  difficulty: 0  # beginner
+  scheduled_for: <%= 1.day.from_now %>
+  estimated_duration_minutes: 30
+  subject: ruby_basics
+  topic: methods_topic
+
+skipped_homework:
+  title: "Extra Reading"
+  status: 4  # skipped
+  difficulty: 0  # beginner
+  scheduled_for: <%= 5.days.ago %>
+  completed_at: <%= 4.days.ago %>
+  estimated_duration_minutes: 15
+  subject: ruby_basics
+  topic: variables_topic

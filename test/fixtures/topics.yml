@@ -1,1 +1,14 @@
-# Empty - created dynamically in tests
+variables_topic:
+  name: Variables and Data Types
+  description: Learn about variables, strings, numbers, and arrays
+  mastery_level: 2  # practicing
+  order_position: 0
+  subject: ruby_basics
+  ai_metadata: { "key_concepts": ["variables", "strings", "arrays"], "estimated_sessions": 2 }
+
+methods_topic:
+  name: Methods and Blocks
+  description: Learn about defining and using methods
+  mastery_level: 0  # not_started
+  order_position: 1
+  subject: ruby_basics

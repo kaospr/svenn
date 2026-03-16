@@ -1,1 +1,13 @@
-# Empty - created dynamically in tests
+understand_basics:
+  description: Understand Ruby syntax and data types
+  status: 1  # in_progress
+  priority: 1
+  progress_percentage: 50.0
+  subject: ruby_basics
+
+build_apps:
+  description: Build command-line applications
+  status: 0  # not_started
+  priority: 2
+  progress_percentage: 0.0
+  subject: ruby_basics

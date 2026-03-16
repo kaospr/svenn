@@ -1,1 +1,15 @@
-# Empty - created dynamically in tests
+variables_reading:
+  content: "# Variables and Data Types\n\nRuby is a dynamically typed language..."
+  content_format: 0  # markdown
+  word_count: 500
+  estimated_read_time_minutes: 3
+  key_concepts: ["variables", "data types", "strings"]
+  homework: pending_homework
+
+completed_reading:
+  content: "# Working with Strings\n\nStrings are sequences of characters..."
+  content_format: 0
+  word_count: 400
+  estimated_read_time_minutes: 2
+  key_concepts: ["strings", "interpolation"]
+  homework: completed_homework

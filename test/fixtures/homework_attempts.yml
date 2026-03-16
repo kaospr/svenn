@@ -1,1 +1,6 @@
-# Empty - created dynamically in tests
+completed_attempt:
+  user: alice
+  homework: completed_homework
+  started_at: <%= 2.days.ago %>
+  completed_at: <%= 2.days.ago + 25.minutes %>
+  reading_completed_at: <%= 2.days.ago + 15.minutes %>

@@ -1,1 +1,59 @@
-# Empty - created dynamically in tests
+q1_correct:
+  content: "A named reference to a value"
+  is_correct: true
+  order_position: 0
+  question: q1
+
+q1_wrong1:
+  content: "A type of loop"
+  is_correct: false
+  order_position: 1
+  question: q1
+
+q1_wrong2:
+  content: "A method definition"
+  is_correct: false
+  order_position: 2
+  question: q1
+
+q1_wrong3:
+  content: "A class declaration"
+  is_correct: false
+  order_position: 3
+  question: q1
+
+q2_correct:
+  content: "String"
+  is_correct: true
+  order_position: 0
+  question: q2
+
+q2_wrong1:
+  content: "Integer"
+  is_correct: false
+  order_position: 1
+  question: q2
+
+q2_wrong2:
+  content: "Float"
+  is_correct: false
+  order_position: 2
+  question: q2
+
+q2_wrong3:
+  content: "Boolean"
+  is_correct: false
+  order_position: 3
+  question: q2
+
+cq1_correct:
+  content: "The + operator"
+  is_correct: true
+  order_position: 0
+  question: completed_q1
+
+cq1_wrong1:
+  content: "The * operator"
+  is_correct: false
+  order_position: 1
+  question: completed_q1

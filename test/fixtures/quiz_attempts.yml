@@ -1,1 +1,6 @@
-# Empty - created dynamically in tests
+completed_quiz_attempt:
+  homework_attempt: completed_attempt
+  quiz: completed_quiz
+  started_at: <%= 2.days.ago + 15.minutes %>
+  completed_at: <%= 2.days.ago + 25.minutes %>
+  score: 100.0
