@@ -1,7 +1,7 @@
 class Question < ApplicationRecord
   belongs_to :questionable, polymorphic: true
-  has_many :answers, dependent: :destroy
   has_many :question_responses, dependent: :destroy
+  has_many :answers, dependent: :destroy
 
   enum :question_type, {
     multiple_choice: 0,

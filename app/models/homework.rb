@@ -22,7 +22,7 @@ class Homework < ApplicationRecord
   validates :scheduled_for, presence: true
 
   scope :undone, -> { where(status: [ :pending, :in_progress ]).order(scheduled_for: :asc) }
-  scope :done, -> { where(status: [ :completed, :skipped ]).order(Arel.sql("COALESCE(completed_at, updated_at) DESC")) }
+  scope :done, -> { where(status: [ :completed, :skipped ]).order(Arel.sql("COALESCE(homeworks.completed_at, homeworks.updated_at) DESC")) }
   scope :due_today, -> { where(scheduled_for: Date.current.all_day) }
   scope :upcoming, -> { where("scheduled_for > ?", Time.current).order(:scheduled_for) }
 

@@ -19,6 +19,14 @@ class SubjectPolicy < ApplicationPolicy
     owner?
   end
 
+  def pause?
+    owner?
+  end
+
+  def resume?
+    owner?
+  end
+
   class Scope < ApplicationPolicy::Scope
     def resolve
       scope.where(user: user)

@@ -11,6 +11,26 @@ class HomeworkPolicy < ApplicationPolicy
     true
   end
 
+  def start?
+    owner?
+  end
+
+  def complete?
+    owner?
+  end
+
+  def skip?
+    owner?
+  end
+
+  def submit?
+    owner?
+  end
+
+  def results?
+    owner?
+  end
+
   def update?
     owner?
   end
