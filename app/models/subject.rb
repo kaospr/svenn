@@ -15,4 +15,18 @@ class Subject < ApplicationRecord
   scope :with_pending_homework, -> {
     joins(:homeworks).where(homeworks: { status: :pending }).distinct
   }
+
+  def update_learning_goals(goal_texts)
+    goal_texts.each do |text|
+      next if text.blank?
+
+      learning_goals.find_or_create_by!(description: text)
+    end
+  end
+
+  def finalize_onboarding!
+    active!
+    update!(started_at: Time.current)
+    Onboarding::ProcessSubjectJob.perform_later(id)
+  end
 end

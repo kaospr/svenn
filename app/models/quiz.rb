@@ -9,4 +9,8 @@ class Quiz < ApplicationRecord
   def total_points
     questions.sum(:points)
   end
+
+  def ordered_questions
+    shuffle_questions ? questions.to_a.shuffle : questions.ordered
+  end
 end

@@ -22,13 +22,7 @@ class KnowledgeTest < ApplicationRecord
   scope :upcoming, -> { where(status: [ :scheduled, :available ]).order(:scheduled_for) }
   scope :completed, -> { where(status: :completed) }
 
-  def available?
-    (scheduled? || available_status?) && scheduled_for <= Time.current
-  end
-
-  private
-
-  def available_status?
-    status == "available"
+  def accessible?
+    (scheduled? || available?) && scheduled_for <= Time.current
   end
 end

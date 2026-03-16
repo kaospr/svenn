@@ -1,7 +1,6 @@
 class KnowledgeTestAttempt < ApplicationRecord
   belongs_to :user
   belongs_to :knowledge_test
-  has_many :question_responses, dependent: :destroy
 
   validates :started_at, presence: true
 
@@ -10,9 +9,9 @@ class KnowledgeTestAttempt < ApplicationRecord
     score >= knowledge_test.passing_score
   end
 
-  def calculate_topic_scores!
+  def calculate_topic_scores!(responses)
     scores = {}
-    question_responses.includes(:question).each do |response|
+    responses.each do |response|
       topic = response.question.topic_tag
       next if topic.blank?
 
