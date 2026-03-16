@@ -125,7 +125,7 @@ module Onboarding
           {
             name: "Getting Started",
             description: "Introduction to the fundamentals",
-            key_concepts: ["basics", "core concepts", "terminology"],
+            key_concepts: [ "basics", "core concepts", "terminology" ],
             estimated_sessions: 2
           }
         ]

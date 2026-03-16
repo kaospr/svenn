@@ -16,6 +16,6 @@ class CreateKnowledgeTests < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :knowledge_tests, [:subject_id, :status]
+    add_index :knowledge_tests, [ :subject_id, :status ]
   end
 end

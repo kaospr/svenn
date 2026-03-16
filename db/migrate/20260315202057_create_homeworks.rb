@@ -16,7 +16,7 @@ class CreateHomeworks < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :homeworks, [:subject_id, :status]
+    add_index :homeworks, [ :subject_id, :status ]
     add_index :homeworks, :scheduled_for
   end
 end

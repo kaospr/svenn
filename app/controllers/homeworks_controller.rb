@@ -1,5 +1,5 @@
 class HomeworksController < ApplicationController
-  before_action :set_homework, only: [:show, :start, :complete, :skip]
+  before_action :set_homework, only: [ :show, :start, :complete, :skip ]
 
   def show
     @reading_content = @homework.reading_content

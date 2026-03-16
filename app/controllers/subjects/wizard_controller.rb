@@ -55,7 +55,7 @@ module Subjects
         :learning_style,
         :pace,
         :session_duration_minutes,
-        schedule: [:preferred_time, days: []]
+        schedule: [ :preferred_time, days: [] ]
       )
     end
 

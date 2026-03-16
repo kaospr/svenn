@@ -19,8 +19,8 @@ class Homework < ApplicationRecord
   validates :title, presence: true
   validates :scheduled_for, presence: true
 
-  scope :undone, -> { where(status: [:pending, :in_progress]).order(scheduled_for: :desc) }
-  scope :done, -> { where(status: [:completed, :skipped]).order(completed_at: :desc) }
+  scope :undone, -> { where(status: [ :pending, :in_progress ]).order(scheduled_for: :desc) }
+  scope :done, -> { where(status: [ :completed, :skipped ]).order(completed_at: :desc) }
   scope :due_today, -> { where(scheduled_for: Date.current.all_day) }
   scope :upcoming, -> { where("scheduled_for > ?", Time.current).order(:scheduled_for) }
 

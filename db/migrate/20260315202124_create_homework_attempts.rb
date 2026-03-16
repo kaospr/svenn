@@ -11,6 +11,6 @@ class CreateHomeworkAttempts < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :homework_attempts, [:user_id, :homework_id]
+    add_index :homework_attempts, [ :user_id, :homework_id ]
   end
 end

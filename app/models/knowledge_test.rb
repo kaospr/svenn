@@ -19,7 +19,7 @@ class KnowledgeTest < ApplicationRecord
   validates :title, presence: true
   validates :scheduled_for, presence: true
 
-  scope :upcoming, -> { where(status: [:scheduled, :available]).order(:scheduled_for) }
+  scope :upcoming, -> { where(status: [ :scheduled, :available ]).order(:scheduled_for) }
   scope :completed, -> { where(status: :completed) }
 
   def available?

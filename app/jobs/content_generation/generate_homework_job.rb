@@ -177,7 +177,7 @@ module ContentGeneration
 
       # Ensure we have at least some questions
       if questions.empty?
-        questions = [{
+        questions = [ {
           question: "What is the main topic of this lesson?",
           answers: [
             { text: "The introduction to the subject", correct: true },
@@ -186,7 +186,7 @@ module ContentGeneration
             { text: "None of the above", correct: false }
           ],
           explanation: "This lesson introduces you to the fundamentals of the topic."
-        }]
+        } ]
       end
 
       questions

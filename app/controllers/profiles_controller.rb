@@ -22,7 +22,7 @@ class ProfilesController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:name, :email, preferences: [:preferred_theme])
+    params.require(:user).permit(:name, :email, preferences: [ :preferred_theme ])
   end
 
   def calculate_overall_stats

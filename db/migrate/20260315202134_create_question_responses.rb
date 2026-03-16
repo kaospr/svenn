@@ -11,6 +11,6 @@ class CreateQuestionResponses < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :question_responses, [:quiz_attempt_id, :question_id], unique: true
+    add_index :question_responses, [ :quiz_attempt_id, :question_id ], unique: true
   end
 end

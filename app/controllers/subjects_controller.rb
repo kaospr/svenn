@@ -1,5 +1,5 @@
 class SubjectsController < ApplicationController
-  before_action :set_subject, only: [:show, :edit, :update, :destroy, :pause, :resume]
+  before_action :set_subject, only: [ :show, :edit, :update, :destroy, :pause, :resume ]
 
   def index
     @subjects = current_user.subjects.includes(:learning_goals, :topics, :learning_profile)
