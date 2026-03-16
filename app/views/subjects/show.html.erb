@@ -3,9 +3,7 @@
     <div>
       <div class="flex items-center space-x-3 mb-2">
         <h1 class="text-3xl font-bold text-gray-900 dark:text-white"><%= @subject.title %></h1>
-        <span class="px-2 py-1 text-xs font-medium rounded-full <%= status_badge_class(@subject.status) %>">
-          <%= @subject.status.humanize %>
-        </span>
+        <%= render StatusBadgeComponent.new(status: @subject.status) %>
       </div>
       <% if @subject.description.present? %>
         <p class="text-gray-600 dark:text-gray-400"><%= @subject.description %></p>
@@ -64,9 +62,7 @@
             <% @topics.each do |topic| %>
               <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
                 <span class="font-medium text-gray-900 dark:text-white"><%= topic.name %></span>
-                <span class="px-2 py-1 text-xs font-medium rounded-full <%= mastery_badge_class(topic.mastery_level) %>">
-                  <%= topic.mastery_level.humanize %>
-                </span>
+                <%= render MasteryBadgeComponent.new(level: topic.mastery_level) %>
               </div>
             <% end %>
           </div>

@@ -59,13 +59,11 @@
             <div class="flex-1">
               <div class="flex items-center space-x-2">
                 <h3 class="font-medium text-gray-900 dark:text-white"><%= subject.title %></h3>
-                <span class="px-2 py-1 text-xs font-medium rounded-full <%= status_badge_class(subject.status) %>">
-                  <%= subject.status.humanize %>
-                </span>
+                <%= render StatusBadgeComponent.new(status: subject.status) %>
               </div>
               <div class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                <%= subject.topics.count %> topics &middot;
-                <%= subject.learning_goals.count %> goals
+                <%= subject.topics.size %> topics &middot;
+                <%= subject.learning_goals.size %> goals
               </div>
             </div>
 

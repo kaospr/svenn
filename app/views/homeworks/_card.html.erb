@@ -3,9 +3,7 @@
   <div class="flex justify-between items-start">
     <div class="flex-1">
       <div class="flex items-center space-x-2 mb-1">
-        <span class="px-2 py-1 text-xs font-medium rounded-full <%= difficulty_badge_class(homework.difficulty) %>">
-          <%= homework.difficulty.humanize %>
-        </span>
+        <%= render DifficultyBadgeComponent.new(difficulty: homework.difficulty) %>
         <% if homework.topic %>
           <span class="text-xs text-gray-500 dark:text-gray-400">
             <%= homework.topic.name %>
@@ -53,7 +51,7 @@
         <% end %>
       <% else %>
         <% if homework.ready? %>
-          <%= link_to start_homework_path(homework), method: :post, class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700" do %>
+          <%= button_to start_homework_path(homework), method: :post, class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700" do %>
             Start
           <% end %>
         <% elsif homework.generating? %>

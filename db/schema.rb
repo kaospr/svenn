@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_15_202145) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_16_140806) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -63,7 +63,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_15_202145) do
     t.datetime "completed_at"
     t.datetime "created_at", null: false
     t.bigint "knowledge_test_id", null: false
-    t.float "score"
+    t.decimal "score", precision: 5, scale: 2
     t.datetime "started_at", null: false
     t.jsonb "topic_scores", default: {}
     t.datetime "updated_at", null: false
@@ -94,7 +94,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_15_202145) do
     t.datetime "created_at", null: false
     t.string "description", null: false
     t.integer "priority", default: 0
-    t.float "progress_percentage", default: 0.0
+    t.decimal "progress_percentage", precision: 5, scale: 2, default: "0.0"
     t.integer "status", default: 0
     t.bigint "subject_id", null: false
     t.date "target_date"
@@ -163,7 +163,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_15_202145) do
     t.datetime "created_at", null: false
     t.bigint "homework_attempt_id", null: false
     t.bigint "quiz_id", null: false
-    t.float "score"
+    t.decimal "score", precision: 5, scale: 2
     t.datetime "started_at", null: false
     t.datetime "updated_at", null: false
     t.index ["homework_attempt_id"], name: "index_quiz_attempts_on_homework_attempt_id"

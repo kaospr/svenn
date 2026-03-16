@@ -10,9 +10,7 @@
 
   <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-8">
     <div class="mb-6">
-      <span class="px-2 py-1 text-xs font-medium rounded-full <%= difficulty_badge_class(@homework.difficulty) %>">
-        <%= @homework.difficulty.humanize %>
-      </span>
+      <%= render DifficultyBadgeComponent.new(difficulty: @homework.difficulty) %>
     </div>
 
     <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
@@ -46,7 +44,7 @@
           <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
           </svg>
-          <%= @quiz.questions.count %> questions
+          <%= @quiz.questions.size %> questions
         </div>
       <% end %>
     </div>
@@ -74,7 +72,7 @@
           <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
             <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Quiz</h3>
             <p class="text-sm text-gray-600 dark:text-gray-400">
-              Test your understanding with <%= @quiz.questions.count %> questions.
+              Test your understanding with <%= @quiz.questions.size %> questions.
               Passing score: <%= @quiz.passing_score %>%
             </p>
           </div>

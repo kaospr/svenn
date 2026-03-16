@@ -18,9 +18,7 @@
               <h2 class="text-xl font-semibold text-gray-900 dark:text-white">
                 <%= subject.title %>
               </h2>
-              <span class="px-2 py-1 text-xs font-medium rounded-full <%= status_badge_class(subject.status) %>">
-                <%= subject.status.humanize %>
-              </span>
+              <%= render StatusBadgeComponent.new(status: subject.status) %>
             </div>
 
             <% if subject.description.present? %>
@@ -31,10 +29,10 @@
 
             <div class="flex items-center justify-between text-sm">
               <span class="text-gray-500 dark:text-gray-400">
-                <%= subject.topics.count %> topics
+                <%= subject.topics.size %> topics
               </span>
               <span class="text-gray-500 dark:text-gray-400">
-                <%= subject.learning_goals.count %> goals
+                <%= subject.learning_goals.size %> goals
               </span>
             </div>
 
