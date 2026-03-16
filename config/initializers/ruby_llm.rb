@@ -1,10 +1,10 @@
 # Configure RubyLLM with Anthropic Claude
 RubyLLM.configure do |config|
   # Use Anthropic as the default provider
-  config.default_model = "claude-sonnet-4-20250514"
+  config.default_model = "gemini-2.5-flash"
 
   # Set API key from environment variable
-  config.anthropic_api_key = Rails.application.credentials.anthropic_api_key
+  config.gemini_api_key = Rails.application.credentials.gemini_api_key
 
   # Optional: Configure request timeouts
   config.request_timeout = 120

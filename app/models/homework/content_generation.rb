@@ -18,7 +18,7 @@ module Homework::ContentGeneration
     return if reading_content.present?
 
     profile = subject.learning_profile
-    chat = RubyLLM.chat(model: "claude-sonnet-4-20250514")
+    chat = RubyLLM.chat
     response = chat.ask(reading_prompt(profile))
 
     content = response.content.to_s
@@ -38,7 +38,7 @@ module Homework::ContentGeneration
     return if quiz.present?
 
     profile = subject.learning_profile
-    chat = RubyLLM.chat(model: "claude-sonnet-4-20250514")
+    chat = RubyLLM.chat
     response = chat.ask(quiz_prompt(profile))
 
     new_quiz = create_quiz!(

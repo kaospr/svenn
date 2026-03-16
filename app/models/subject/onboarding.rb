@@ -3,7 +3,7 @@ module Subject::Onboarding
 
   def generate_topics_with_ai
     profile = learning_profile
-    chat = RubyLLM.chat(model: "claude-sonnet-4-20250514")
+    chat = RubyLLM.chat
     response = chat.ask(topic_generation_prompt(profile))
     parse_topics_response(response)
   end
