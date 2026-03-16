@@ -29,6 +29,6 @@ class Subject < ApplicationRecord
   def finalize_onboarding!
     active!
     update!(started_at: Time.current)
-    Onboarding::ProcessSubjectJob.perform_later(id)
+    ::Onboarding::ProcessSubjectJob.perform_later(id)
   end
 end
