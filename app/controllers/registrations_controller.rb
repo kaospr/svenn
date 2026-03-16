@@ -2,7 +2,7 @@ class RegistrationsController < ApplicationController
   skip_before_action :require_authentication, only: [ :new, :create ]
 
   def new
-    redirect_to root_path if user_signed_in?
+    redirect_to root_path and return if user_signed_in?
     @user = User.new
   end
 
