@@ -1,4 +1,6 @@
 class Subject < ApplicationRecord
+  include Subject::Onboarding
+
   belongs_to :user
 
   has_one :learning_profile, dependent: :destroy

@@ -1,4 +1,6 @@
 class Homework < ApplicationRecord
+  include Homework::ContentGeneration
+
   belongs_to :subject
   belongs_to :topic, optional: true
 

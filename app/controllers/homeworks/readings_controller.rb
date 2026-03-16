@@ -4,17 +4,17 @@ module Homeworks
     before_action :set_attempt
 
     def show
+      authorize @homework
       @reading_content = @homework.reading_content
     end
 
     def complete
+      authorize @homework
       @attempt.update!(reading_completed_at: Time.current)
-
-      if @homework.quiz.present?
+      if @homework.has_quiz?
         redirect_to homework_quiz_path(@homework)
       else
-        @homework.completed!
-        @attempt.update!(completed_at: Time.current)
+        @homework.complete_for(current_user)
         redirect_to root_path, notice: "Reading completed!"
       end
     end
