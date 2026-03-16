@@ -28,6 +28,14 @@ module Subjects
       assert_redirected_to subject_wizard_path(@subject)
     end
 
+    test "update re-renders step when learning profile validation fails" do
+      patch subject_wizard_path(@subject), params: {
+        step: "prior_knowledge",
+        learning_profile: { prior_knowledge_level: 99 }
+      }
+      assert_response :unprocessable_entity
+    end
+
     test "update on last step finalizes onboarding" do
       assert_enqueued_with(job: Onboarding::ProcessSubjectJob) do
         patch subject_wizard_path(@subject), params: { step: "review" }

@@ -5,12 +5,14 @@ module Subjects
 
     STEPS = %i[learning_goals prior_knowledge pace_schedule learning_style review].freeze
 
+    STEP_TEMPLATES = STEPS.index_with { |step| "subjects/wizard/#{step}" }.freeze
+
     def show
       authorize @subject
       @step = (params[:step]&.to_sym || STEPS.first)
       @step = STEPS.first unless STEPS.include?(@step)
       @learning_profile = @subject.learning_profile
-      render "subjects/wizard/#{@step}"
+      render STEP_TEMPLATES[@step]
     end
 
     def update
@@ -32,7 +34,7 @@ module Subjects
           redirect_to @subject, notice: "Subject setup complete! Your first homework is being prepared."
         end
       else
-        render "subjects/wizard/#{@step}", status: :unprocessable_entity
+        render STEP_TEMPLATES[@step], status: :unprocessable_entity
       end
     end
 
