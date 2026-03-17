@@ -11,6 +11,13 @@ module Homeworks
         started_at: Time.current
       )
       @questions = @quiz.ordered_questions
+
+      render Homeworks::Quizzes::ShowView.new(
+        homework: @homework,
+        quiz: @quiz,
+        quiz_attempt: @quiz_attempt,
+        questions: @questions
+      )
     end
 
     def submit
@@ -27,6 +34,12 @@ module Homeworks
       authorize @homework
       @quiz_attempt = @attempt.quiz_attempt
       @responses = @quiz_attempt.question_responses.includes(question: :answers, selected_answer: [])
+
+      render Homeworks::Quizzes::ResultsView.new(
+        homework: @homework,
+        quiz_attempt: @quiz_attempt,
+        responses: @responses
+      )
     end
 
     private

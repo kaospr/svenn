@@ -3,6 +3,7 @@ class SessionsController < ApplicationController
 
   def new
     redirect_to root_path and return if user_signed_in?
+    render Sessions::NewView.new
   end
 
   def create
@@ -13,7 +14,7 @@ class SessionsController < ApplicationController
       redirect_to root_path, notice: "Welcome back, #{user.name}!"
     else
       flash.now[:alert] = "Invalid email or password"
-      render :new, status: :unprocessable_entity
+      render Sessions::NewView.new, status: :unprocessable_entity
     end
   end
 

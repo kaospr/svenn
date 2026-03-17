@@ -25,6 +25,7 @@ gem "ruby_llm"
 
 # Component-based views
 gem "phlex-rails"
+gem "tailwind_merge"
 
 # Authorization
 gem "pundit"

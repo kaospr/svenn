@@ -29,27 +29,27 @@ class SubjectWizardTest < ApplicationSystemTestCase
     # Step 2: Prior Knowledge
     assert_text "What do you already know?"
 
-    # Select knowledge level 2 (Some Exposure)
-    find("label", text: "Some Exposure").click
+    # Select knowledge level 4 (Intermediate) — non-default (default is 1)
+    find("label", text: "Intermediate").click
     fill_in "Describe your experience", with: "I have basic Ruby knowledge and have seen some Rails tutorials."
     click_button "Continue"
 
     # Step 3: Pace & Schedule
     assert_text "How do you want to learn?"
 
-    # Select moderate pace
-    find("label", text: "Moderate").click
-    # Select 30 minute sessions
-    find("label", text: "30").click
-    # Select evening preference
-    find("label", text: "Evening").click
+    # Select intensive pace — non-default (default is moderate)
+    find("label", text: "Intensive").click
+    # Select 45 minute sessions — non-default (default is 30)
+    find("label", text: "45").click
+    # Select morning preference — non-default (default is evening)
+    find("label", text: "Morning").click
     click_button "Continue"
 
     # Step 4: Learning Style
     assert_text "How do you learn best?"
 
-    # Select reading/writing style
-    find("label", text: "Reading/Writing").click
+    # Select hands-on style — non-default (default is reading_writing)
+    find("label", text: "Hands-on").click
     click_button "Continue"
 
     # Step 5: Review
@@ -59,10 +59,10 @@ class SubjectWizardTest < ApplicationSystemTestCase
     assert_text "Understand MVC architecture"
     assert_text "Build a complete web application"
     assert_text "Learn testing best practices"
-    assert_text "Level 2/5"
-    assert_text "Moderate pace"
-    assert_text "30 minutes"
-    assert_text "Reading Writing"
+    assert_text "Level 4/5"
+    assert_text "Intensive pace"
+    assert_text "45 minutes"
+    assert_text "Kinesthetic"
 
     # Complete the wizard
     click_button "Start Learning!"
@@ -81,10 +81,10 @@ class SubjectWizardTest < ApplicationSystemTestCase
     # Verify learning profile was saved
     profile = subject.learning_profile
     assert_not_nil profile
-    assert_equal 2, profile.prior_knowledge_level
-    assert_equal "moderate", profile.pace
-    assert_equal 30, profile.session_duration_minutes
-    assert_equal "reading_writing", profile.learning_style
+    assert_equal 4, profile.prior_knowledge_level
+    assert_equal "intensive", profile.pace
+    assert_equal 45, profile.session_duration_minutes
+    assert_equal "kinesthetic", profile.learning_style
 
     # Verify learning goals were created
     assert_equal 3, subject.learning_goals.count

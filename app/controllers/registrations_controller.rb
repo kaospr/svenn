@@ -4,6 +4,7 @@ class RegistrationsController < ApplicationController
   def new
     redirect_to root_path and return if user_signed_in?
     @user = User.new
+    render Registrations::NewView.new(user: @user)
   end
 
   def create
@@ -13,7 +14,7 @@ class RegistrationsController < ApplicationController
       sign_in(@user)
       redirect_to root_path, notice: "Welcome to Tutor, #{@user.name}!"
     else
-      render :new, status: :unprocessable_entity
+      render Registrations::NewView.new(user: @user), status: :unprocessable_entity
     end
   end
 

@@ -4,6 +4,7 @@ class SubjectsController < ApplicationController
   def index
     authorize Subject
     @subjects = current_user.subjects.includes(:learning_goals, :topics, :learning_profile)
+    render Subjects::IndexView.new(subjects: @subjects)
   end
 
   def show
@@ -11,11 +12,19 @@ class SubjectsController < ApplicationController
     @recent_homeworks = @subject.homeworks.order(scheduled_for: :desc).limit(5)
     @learning_goals = @subject.learning_goals.by_priority
     @topics = @subject.topics.ordered
+
+    render Subjects::ShowView.new(
+      subject: @subject,
+      recent_homeworks: @recent_homeworks,
+      learning_goals: @learning_goals,
+      topics: @topics
+    )
   end
 
   def new
     @subject = current_user.subjects.build
     authorize @subject
+    render Subjects::NewView.new(subject: @subject)
   end
 
   def create
@@ -26,12 +35,13 @@ class SubjectsController < ApplicationController
       @subject.create_learning_profile!
       redirect_to subject_wizard_path(@subject, step: :learning_goals)
     else
-      render :new, status: :unprocessable_entity
+      render Subjects::NewView.new(subject: @subject), status: :unprocessable_entity
     end
   end
 
   def edit
     authorize @subject
+    render Subjects::EditView.new(subject: @subject)
   end
 
   def update
@@ -39,7 +49,7 @@ class SubjectsController < ApplicationController
     if @subject.update(subject_params)
       redirect_to @subject, notice: "Subject updated successfully"
     else
-      render :edit, status: :unprocessable_entity
+      render Subjects::EditView.new(subject: @subject), status: :unprocessable_entity
     end
   end
 

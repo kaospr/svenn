@@ -6,6 +6,11 @@ module Homeworks
     def show
       authorize @homework
       @reading_content = @homework.reading_content
+
+      render Homeworks::Readings::ShowView.new(
+        homework: @homework,
+        reading_content: @reading_content
+      )
     end
 
     def complete

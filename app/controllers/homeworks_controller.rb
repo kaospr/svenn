@@ -6,6 +6,13 @@ class HomeworksController < ApplicationController
     @reading_content = @homework.reading_content
     @quiz = @homework.quiz
     @attempt = current_user.homework_attempts.find_or_initialize_by(homework: @homework)
+
+    render Homeworks::ShowView.new(
+      homework: @homework,
+      reading_content: @reading_content,
+      quiz: @quiz,
+      attempt: @attempt
+    )
   end
 
   def start

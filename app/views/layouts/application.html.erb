@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html class="<%= @theme || 'light' %>">
+<html lang="en" class="<%= @theme || 'light' %>">
   <head>
     <title><%= content_for(:title) || "Tutor" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Tutor">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#F5F3EE">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -15,28 +16,22 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-gray-50 dark:bg-gray-900 min-h-screen">
+  <body class="bg-background font-sans antialiased min-h-screen">
     <% if user_signed_in? %>
-      <%= render "layouts/navigation" %>
+      <%= render NavigationComponent.new(user: current_user) %>
     <% end %>
 
-    <main class="container mx-auto px-4 py-8 max-w-6xl">
-      <% if flash[:notice] %>
-        <div class="mb-4 p-4 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-lg">
-          <%= flash[:notice] %>
-        </div>
-      <% end %>
+    <%= render FlashMessagesComponent.new %>
 
-      <% if flash[:alert] %>
-        <div class="mb-4 p-4 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-lg">
-          <%= flash[:alert] %>
-        </div>
-      <% end %>
-
+    <main class="mx-auto max-w-3xl px-6 py-10">
       <%= yield %>
     </main>
   </body>

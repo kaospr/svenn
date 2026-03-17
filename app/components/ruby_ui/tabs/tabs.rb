@@ -1,0 +1,13 @@
+module RubyUI
+  class Tabs < Base
+    def view_template(&block)
+      div(**merged_attrs, &block)
+    end
+
+    private
+
+    def default_attrs
+      { class: "" }
+    end
+  end
+end
