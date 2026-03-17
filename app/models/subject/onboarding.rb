@@ -117,6 +117,13 @@ module Subject::Onboarding
   end
 
   def extract_topic_value(line, key)
-    line.sub(/^.*#{key}:\s*/i, "").strip
+    value = line.sub(/^.*#{key}:\s*/i, "").strip
+    strip_markdown(value)
+  end
+
+  def strip_markdown(text)
+    renderer = Redcarpet::Render::StripDown.new
+    markdown = Redcarpet::Markdown.new(renderer)
+    markdown.render(text).strip
   end
 end

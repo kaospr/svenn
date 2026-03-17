@@ -86,25 +86,31 @@ module Homeworks
         div(class: "p-4 rounded-lg border #{bg}") do
           div(class: "flex items-start gap-3 mb-3") do
             render_response_icon(response.is_correct)
-            p(class: "text-foreground font-medium") { response.question.content }
+            p(class: "text-foreground font-medium") { render MarkdownContentComponent.new(content: response.question.content, inline: true) }
           end
 
           div(class: "ml-9 space-y-1 text-sm") do
             p do
               span(class: "text-muted-foreground") { "Your answer: " }
               color = response.is_correct ? "text-success" : "text-destructive"
-              span(class: color) { response.selected_answer&.content || "No answer selected" }
+              if response.selected_answer
+                span(class: color) { render MarkdownContentComponent.new(content: response.selected_answer.content, inline: true) }
+              else
+                span(class: color) { "No answer selected" }
+              end
             end
 
             unless response.is_correct
               p do
                 span(class: "text-muted-foreground") { "Correct answer: " }
-                span(class: "text-success") { response.question.correct_answer&.content }
+                span(class: "text-success") { render MarkdownContentComponent.new(content: response.question.correct_answer&.content, inline: true) }
               end
             end
 
             if response.question.explanation.present?
-              p(class: "text-muted-foreground italic mt-2") { response.question.explanation }
+              div(class: "text-muted-foreground italic mt-2") do
+                render MarkdownContentComponent.new(content: response.question.explanation)
+              end
             end
           end
         end

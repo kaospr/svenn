@@ -7,13 +7,18 @@ class MarkdownContentComponent < Phlex::HTML
 
   ALLOWED_ATTRIBUTES = %w[href target rel class].freeze
 
-  def initialize(content:)
+  def initialize(content:, inline: false)
     @content = content
+    @inline = inline
   end
 
   def view_template
-    div(class: "prose dark:prose-invert max-w-none") do
-      raw safe_render_markdown
+    if @inline
+      raw strip_wrapping_paragraph(safe_render_markdown)
+    else
+      div(class: "prose dark:prose-invert max-w-none") do
+        raw safe_render_markdown
+      end
     end
   end
 
@@ -24,6 +29,16 @@ class MarkdownContentComponent < Phlex::HTML
 
     html = markdown_renderer.render(normalize_code_fences(@content))
     ActionController::Base.helpers.sanitize(html, tags: ALLOWED_TAGS, attributes: ALLOWED_ATTRIBUTES)
+  end
+
+  def strip_wrapping_paragraph(html)
+    stripped = html.strip
+    result = if stripped.start_with?("<p>") && stripped.end_with?("</p>") && stripped.scan("<p>").size == 1
+      stripped.delete_prefix("<p>").delete_suffix("</p>").strip
+    else
+      stripped
+    end
+    result.html_safe # rubocop:disable Rails/OutputSafety -- already sanitized by safe_render_markdown
   end
 
   def normalize_code_fences(text)

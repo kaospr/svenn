@@ -55,7 +55,7 @@ module Homeworks
             span(class: "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-sm font-semibold") do
               plain (index + 1).to_s
             end
-            p(class: "text-foreground font-medium flex-1 pt-1") { question.content }
+            p(class: "text-foreground font-medium flex-1 pt-1") { render MarkdownContentComponent.new(content: question.content, inline: true) }
           end
 
           div(class: "ml-11 space-y-2") do
@@ -63,7 +63,7 @@ module Homeworks
               label(class: "flex items-center p-3 rounded-lg border border-border bg-card cursor-pointer hover:border-primary/50 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5") do
                 radio_button_tag "responses[#{question.id}]", answer.id, false,
                   class: "h-4 w-4 text-primary border-border"
-                span(class: "ml-3 text-foreground") { answer.content }
+                span(class: "ml-3 text-foreground") { render MarkdownContentComponent.new(content: answer.content, inline: true) }
               end
             end
           end
