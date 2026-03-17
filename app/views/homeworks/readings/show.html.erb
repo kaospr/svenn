@@ -25,9 +25,7 @@
       </div>
     </header>
 
-    <div class="prose dark:prose-invert max-w-none">
-      <%= simple_format(@reading_content&.content || "Content is being prepared...") %>
-    </div>
+    <%= render MarkdownContentComponent.new(content: @reading_content&.content || "Content is being prepared...") %>
 
     <footer class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
       <div class="flex justify-between items-center">
